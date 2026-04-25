@@ -1,0 +1,34 @@
+SWORD_RANGE :: 2.5;
+SWORD_DAMAGE :: 10.0;
+SWORD_COOLDOWN :: 2.0;
+
+Sword_Ability :: class : Ability_Base {
+    on_init :: method() {
+        name = "Sword";
+        icon = get_asset(Texture_Asset, "sword_icon_824776.png");
+        disable_keybind = true;
+        is_aimed_ability = true;
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        activation := Ability_Utilities.full_update_aimed_ability(player, ref params);
+        if activation.activate {
+            current_cooldown = SWORD_COOLDOWN;
+
+            sfx_desc := SFX.default_sfx_desc();
+            sfx_desc.entity_to_follow = player.entity.id;
+            sfx_desc.volume = 0.6;
+            SFX.play(get_asset(SFX_Asset, "swing_sword_c09416.wav"), sfx_desc);
+
+            pos := player.entity.world_position;
+            nearby: [..]Player;
+            Scene.get_all_components_in_range(pos, SWORD_RANGE, ref nearby);
+            for target: nearby {
+                if target == null continue;
+                if target == player continue;
+                target.health -= SWORD_DAMAGE;
+                if target.health < 0 target.health = 0;
+            }
+        }
+    }
+}
