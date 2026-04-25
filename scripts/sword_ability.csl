@@ -1,0 +1,36 @@
+SWORD_DAMAGE :: 10.0;
+SWORD_RANGE :: 1.6;
+SWORD_COOLDOWN :: 0.5;
+
+Sword_Ability :: class : Ability_Base {
+    on_init :: proc(ability: Ability_Base) {
+        ability.name = "Sword";
+        ability.icon = get_asset(Texture_Asset, "sword_4bd08f.png");
+    }
+
+    on_update :: proc(ability: Ability_Base, params: ref Ability_Update_Params) {
+        fire := params.just_pressed || params.clicked;
+        if !fire || !params.can_use return;
+        if ability.current_cooldown > 0 return;
+
+        ability.current_cooldown = SWORD_COOLDOWN;
+
+        p := ability.player.(Player);
+        p.animator.state_machine.set_trigger("attack");
+
+        sfx_desc := SFX.default_sfx_desc();
+        sfx_desc.entity_to_follow = p.entity.id;
+        sfx_desc.volume = 0.6;
+        sfx_desc.speed_perturb = 0.1;
+        SFX.play(g_sword_swing_sfx, sfx_desc);
+
+        nearby: [..]Health;
+        Scene.get_all_components_in_range(p.entity.world_position, SWORD_RANGE, ref nearby);
+        for hit: nearby {
+            if hit == null continue;
+            if hit.entity.id == p.entity.id continue;
+            if hit.is_dead() continue;
+            hit.take_damage(SWORD_DAMAGE);
+        }
+    }
+}

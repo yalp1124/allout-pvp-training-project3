@@ -1,0 +1,82 @@
+draw_player_hud :: proc(p: Player) {
+    if p.health == null return;
+
+    safe := UI.get_safe_screen_rect();
+    bar_rect := safe.top_left_rect().grow(40, 360, 40, 0).offset(50, -50);
+
+    UI.quad(bar_rect, core_globals.white_sprite, {0, 0, 0, 0.7});
+
+    pct: float = 0;
+    if p.health.max_hp > 0 pct = p.health.hp / p.health.max_hp;
+    fill_rect := bar_rect.inset(4).subrect(0, 0, pct, 1);
+    fill_color := lerp(v4{0.9, 0.2, 0.2, 1}, {0.2, 0.9, 0.3, 1}, pct);
+    UI.quad(fill_rect, core_globals.white_sprite, fill_color);
+
+    ts := UI.default_text_settings();
+    ts.size = 28;
+    ts.halign = .CENTER;
+    ts.valign = .CENTER;
+    ts.color = {1, 1, 1, 1};
+    ts.do_outline = true;
+    ts.outline_thickness = 2;
+    ts.outline_color = {0, 0, 0, 1};
+    UI.text(bar_rect, ts, "HP %0 / %", {p.health.hp.(int), p.health.max_hp.(int)});
+}
+
+draw_match_status :: proc(p: Player) {
+    mm := find_match_manager();
+    if mm == null return;
+
+    safe := UI.get_safe_screen_rect();
+    rect := safe.top_center_rect().grow(60, 300, 60, 300).offset(0, -40);
+
+    ts := UI.default_text_settings();
+    ts.size = 36;
+    ts.halign = .CENTER;
+    ts.valign = .CENTER;
+    ts.color = {1, 1, 1, 1};
+    ts.do_outline = true;
+    ts.outline_thickness = 3;
+    ts.outline_color = {0, 0, 0, 1};
+
+    if mm.state == .WAITING {
+        UI.quad(rect, core_globals.white_sprite, {0, 0, 0, 0.55});
+        UI.text(rect, ts, "Step on a glowing pad to enter the arena");
+    } else if mm.state == .COUNTDOWN {
+        UI.quad(rect, core_globals.white_sprite, {0, 0, 0, 0.55});
+        seconds := mm.countdown.(int);
+        if seconds < 0 seconds = 0;
+        UI.text(rect, ts, "Match starts in %s...", {seconds});
+    }
+}
+
+draw_health_bar_world :: proc(target_entity: Entity, h: Health) {
+    if h == null return;
+    if !#alive(target_entity) return;
+
+    UI.push_world_draw_context();
+    defer UI.pop_draw_context();
+
+    pos := target_entity.world_position;
+    UI.push_z(pos.y);
+    defer UI.pop_z();
+
+    bar_pos := pos + v2{0, 1.7};
+    bar_rect := Rect{bar_pos, bar_pos}.grow(0.08, 0.55, 0.08, 0.55);
+
+    UI.quad(bar_rect, core_globals.white_sprite, {0, 0, 0, 0.85});
+
+    pct: float = 0;
+    if h.max_hp > 0 pct = h.hp / h.max_hp;
+    fill_rect := bar_rect.inset(0.02).subrect(0, 0, pct, 1);
+    fill_color := lerp(v4{0.9, 0.2, 0.2, 1}, {0.2, 0.9, 0.3, 1}, pct);
+    UI.quad(fill_rect, core_globals.white_sprite, fill_color);
+}
+
+draw_dummy_health_bars :: proc() {
+    for d: component_iterator(Dummy) {
+        if d == null continue;
+        if d.health == null continue;
+        draw_health_bar_world(d.entity, d.health);
+    }
+}

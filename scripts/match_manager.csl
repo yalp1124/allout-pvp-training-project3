@@ -1,0 +1,61 @@
+ARENA_CENTER :: v2{0, -3};
+COUNTDOWN_DURATION :: 10.0;
+
+Match_State :: enum {
+    WAITING;
+    COUNTDOWN;
+    ACTIVE;
+}
+
+Match_Manager :: class : Component {
+    state: Match_State;
+    countdown: float;
+    slot1_filled: bool;
+    slot2_filled: bool;
+    dummy_entity: Entity;
+
+    ao_start :: method() {
+        state = .WAITING;
+        countdown = COUNTDOWN_DURATION;
+    }
+
+    register_slot :: method(s: int) {
+        if state == .ACTIVE return;
+
+        if s == 1 slot1_filled = true;
+        if s == 2 slot2_filled = true;
+
+        if state == .WAITING {
+            state = .COUNTDOWN;
+            countdown = COUNTDOWN_DURATION;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        if state == .COUNTDOWN {
+            countdown -= dt;
+            if countdown <= 0 {
+                start_match();
+            }
+        }
+    }
+
+    start_match :: method() {
+        state = .ACTIVE;
+
+        count := 0;
+        if slot1_filled count += 1;
+        if slot2_filled count += 1;
+
+        if count == 1 {
+            dummy_entity = spawn_dummy(ARENA_CENTER);
+        }
+    }
+}
+
+find_match_manager :: proc() -> Match_Manager {
+    for mm: component_iterator(Match_Manager) {
+        return mm;
+    }
+    return null;
+}

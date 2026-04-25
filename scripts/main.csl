@@ -1,0 +1,60 @@
+import "core:ao"
+
+g_sword_swing_sfx: SFX_Asset;
+
+ao_before_scene_load :: proc() {
+}
+
+ao_start :: proc() {
+    g_sword_swing_sfx = get_asset(SFX_Asset, "sword_swing_78d9ac.wav");
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Player :: class : Player_Base {
+    health: Health;
+
+    ao_start :: method() {
+        health = entity.add_component(Health);
+        health.max_hp = 100.0;
+        health.hp = 100.0;
+    }
+
+    ao_update :: method(dt: float) {
+        if health != null && health.is_dead() {
+            animator.state_machine.set_trigger("death");
+        }
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            if health != null && !health.is_dead() {
+                draw_ability_button(this, Sword_Ability, 0);
+            }
+
+            draw_player_hud(this);
+            draw_match_status(this);
+            draw_dummy_health_bars();
+        }
+    }
+
+    ao_end :: method() {
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        if health != null && health.is_dead() return false;
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        if health != null && health.is_dead() return false;
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

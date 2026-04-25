@@ -1,0 +1,37 @@
+Dummy :: class : Component {
+    health: Health;
+
+    ao_start :: method() {
+        health = entity.get_component(Health);
+        if health == null {
+            health = entity.add_component(Health);
+            health.max_hp = 100.0;
+            health.hp = 100.0;
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        if health == null return;
+        if health.is_dead() {
+            entity.destroy();
+        }
+    }
+}
+
+spawn_dummy :: proc(position: v2) -> Entity {
+    e := Scene.create_entity();
+    e.set_name("Training_Dummy");
+    e.set_local_position(position);
+    e.set_local_scale({2.5, 2.5});
+
+    sprite := e.add_component(Sprite_Renderer);
+    sprite.set_texture(get_asset(Texture_Asset, "Wooden_Training_Dummy_1d31b8.png"));
+    sprite.layer = 1;
+
+    h := e.add_component(Health);
+    h.max_hp = 100.0;
+    h.hp = 100.0;
+
+    e.add_component(Dummy);
+    return e;
+}

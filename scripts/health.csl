@@ -1,0 +1,25 @@
+Health :: class : Component {
+    max_hp: float @ao_serialize;
+    hp: float;
+    flash_timer: float;
+
+    ao_start :: method() {
+        if max_hp <= 0 max_hp = 100.0;
+        hp = max_hp;
+    }
+
+    take_damage :: method(amount: float) {
+        if hp <= 0 return;
+        hp -= amount;
+        if hp < 0 hp = 0;
+        flash_timer = 0.15;
+    }
+
+    is_dead :: method() -> bool {
+        return hp <= 0;
+    }
+
+    ao_update :: method(dt: float) {
+        if flash_timer > 0 flash_timer -= dt;
+    }
+}

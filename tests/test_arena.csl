@@ -1,0 +1,38 @@
+test_solo_entry_spawns_dummy :: proc() {
+    Test.assert_entity_exists("match manager", "Match_Manager");
+
+    Test.teleport({-13, -3});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Entry_Circle_Player1");
+    Test.wait_seconds(1.0);
+
+    Test.assert_component("countdown started", "Match_Manager", "Match_Manager.state", "COUNTDOWN");
+    Test.assert_component_bool("slot1 filled", "Match_Manager", "Match_Manager.slot1_filled", true);
+
+    Test.wait_seconds(11.0);
+
+    Test.assert_component("match active", "Match_Manager", "Match_Manager.state", "ACTIVE");
+    Test.assert_entity_exists("dummy entity", "Training_Dummy");
+    Test.assert_component_float("dummy hp", "Training_Dummy", "Health.hp", 100.0, 0.1);
+}
+
+test_sword_damages_dummy :: proc() {
+    Test.teleport({-13, -3});
+    Test.wait_seconds(0.5);
+    Test.interact_with("Entry_Circle_Player1");
+    Test.wait_seconds(11.0);
+    Test.assert_entity_exists("dummy entity", "Training_Dummy");
+
+    Test.move_to({0, -3}, 5.0, 0.6, 8.0);
+    Test.wait_seconds(0.5);
+
+    Test.click_button("ability button [0]");
+    Test.wait_seconds(0.7);
+    Test.click_button("ability button [0]");
+    Test.wait_seconds(0.7);
+    Test.click_button("ability button [0]");
+    Test.wait_seconds(0.7);
+
+    Test.assert_component_float("dummy down 30 hp", "Training_Dummy", "Health.hp", 70.0, 0.5);
+    Test.screenshot("after_three_swings");
+}
