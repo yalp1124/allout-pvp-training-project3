@@ -1,0 +1,94 @@
+DUMMY_MAX_HEALTH :: 100;
+
+Dummy :: class : Component {
+    animator: Spine_Animator;
+    max_health: int;
+    current_health: int;
+    is_alive: bool;
+    hit_flash_time: float;
+    death_time: float;
+
+    ao_start :: method() {
+        max_health = DUMMY_MAX_HEALTH;
+        current_health = max_health;
+        is_alive = true;
+        hit_flash_time = 0;
+    }
+
+    ao_update :: method(dt: float) {
+        if hit_flash_time > 0 {
+            hit_flash_time -= dt;
+            if animator != null {
+                flash := clamp(hit_flash_time / 0.18, 0.0, 1.0);
+                brightness := 1.0 + flash * 1.5;
+                animator.color_multiplier = {brightness, brightness * 0.5, brightness * 0.5, 1};
+            }
+        } else if animator != null {
+            animator.color_multiplier = {1, 1, 1, 1};
+        }
+
+        if !is_alive {
+            if get_time() - death_time >= 1.85 {
+                entity.destroy();
+                return;
+            }
+        }
+    }
+
+    take_damage :: method(amount: int) {
+        if !is_alive return;
+        if amount <= 0 return;
+
+        current_health -= amount;
+        hit_flash_time = 0.18;
+
+        spawn_damage_number(amount, entity.world_position + v2{0, 0.7});
+
+        sfx := SFX.default_sfx_desc();
+        sfx.entity_to_follow = entity.id;
+        sfx.volume = 0.55;
+        sfx.speed_perturb = 0.15;
+        SFX.play(get_asset(SFX_Asset, "sword_slash_240ef5.wav"), sfx);
+
+        if current_health <= 0 {
+            current_health = 0;
+            is_alive = false;
+            death_time = get_time();
+            if animator != null {
+                animator.set_animation("BLBA114/sliced", false, 0);
+            }
+        }
+    }
+}
+
+spawn_dummy :: proc(position: v2) -> Dummy {
+    e := Scene.create_entity();
+    e.set_name("Dummy");
+    e.set_local_position(position);
+
+    animator := e.add_component(Spine_Animator);
+    animator.awaken();
+    animator.set_skeleton(get_asset(Spine_Asset, "BLBA114_training_dummy_5ba7cb/BLBA114_training_dummy.spine"));
+    animator.set_skin("default");
+    animator.refresh_skins();
+    animator.set_animation("BLBA114/idle", true, 0);
+    animator.scale = v2{1.5, 1.5};
+
+    dummy := e.add_component(Dummy);
+    dummy.animator = animator;
+    return dummy;
+}
+
+draw_dummy_health_bars :: proc() {
+    for d: component_iterator(Dummy) {
+        if !d.is_alive continue;
+        opts := World_Progress_Bar.default_options();
+        opts.y_bias = 1.1;
+        opts.width = 1.4;
+        opts.height = 0.18;
+        opts.scale = 1.0;
+        pct := d.current_health.(float) / d.max_health.(float);
+        World_Progress_Bar.draw(d.entity.world_position, pct, opts);
+    }
+}
+

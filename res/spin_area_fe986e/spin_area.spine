@@ -1,0 +1,157 @@
+{
+"skeleton": { "hash": "UsZyLgHJtc8", "spine": "4.0.26", "x": -133.2, "y": -113.56, "width": 266.4, "height": 227.51 },
+"bones": [
+	{ "name": "root", "scaleX": 0.45, "scaleY": 0.45 },
+	{ "name": "bone", "parent": "root", "x": 2.39, "y": 317.56 },
+	{ "name": "bone2", "parent": "root", "x": 320.8, "y": 209.89 },
+	{ "name": "bone3", "parent": "root", "x": 517.69, "y": -31.61 },
+	{ "name": "bone4", "parent": "root", "x": -314.48, "y": 217.58 },
+	{ "name": "bone5", "parent": "root", "x": -489.84, "y": -25.46 },
+	{ "name": "spin_pad", "parent": "root", "scaleY": 0.8526 }
+],
+"slots": [
+	{ "name": "spin_pad_01", "bone": "spin_pad", "attachment": "spin_pad_03" },
+	{ "name": "crewmate_05", "bone": "bone" },
+	{ "name": "crewmate_04", "bone": "bone2" },
+	{ "name": "crewmate_03", "bone": "bone3" },
+	{ "name": "crewmate_01", "bone": "bone4" },
+	{ "name": "crewmate_02", "bone": "bone5" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"crewmate_01": {
+				"crewmate_01": { "x": -31.99, "y": 184.12, "width": 502, "height": 442 }
+			},
+			"crewmate_02": {
+				"crewmate_02": { "x": -48.27, "y": 188.45, "width": 473, "height": 445 }
+			},
+			"crewmate_03": {
+				"crewmate_03": { "x": 21.94, "y": 187.3, "width": 502, "height": 442 }
+			},
+			"crewmate_04": {
+				"crewmate_04": { "x": 42.81, "y": 188.38, "width": 473, "height": 445 }
+			},
+			"crewmate_05": {
+				"crewmate_05": { "x": -19.6, "y": 209.07, "width": 508, "height": 504 }
+			},
+			"spin_pad_01": {
+				"spin_pad_02": { "y": 0.5, "width": 592, "height": 593 },
+				"spin_pad_03": { "path": "spin_pad_01", "y": 0.5, "width": 592, "height": 593 }
+			}
+		}
+	}
+],
+"animations": {
+	"spinarea_off": {},
+	"spinarea_on": {
+		"slots": {
+			"crewmate_01": {
+				"attachment": [
+					{ "name": "crewmate_01" }
+				]
+			},
+			"crewmate_02": {
+				"attachment": [
+					{ "name": "crewmate_02" }
+				]
+			},
+			"crewmate_03": {
+				"attachment": [
+					{ "name": "crewmate_03" }
+				]
+			},
+			"crewmate_04": {
+				"attachment": [
+					{ "name": "crewmate_04" }
+				]
+			},
+			"crewmate_05": {
+				"attachment": [
+					{ "name": "crewmate_05" }
+				]
+			},
+			"spin_pad_01": {
+				"attachment": [
+					{ "name": "spin_pad_02" }
+				]
+			}
+		},
+		"bones": {
+			"bone5": {
+				"scale": [
+					{},
+					{ "time": 0.1667, "x": 1.073, "y": 0.911 },
+					{ "time": 0.375, "x": 0.986, "y": 1.051 },
+					{ "time": 0.5417 }
+				]
+			},
+			"bone4": {
+				"scale": [
+					{ "x": 0.989, "y": 1.041 },
+					{ "time": 0.125 },
+					{ "time": 0.2917, "x": 1.073, "y": 0.911 },
+					{ "time": 0.5, "x": 0.986, "y": 1.051 },
+					{ "time": 0.5417, "x": 0.989, "y": 1.041 }
+				]
+			},
+			"bone3": {
+				"scale": [
+					{ "x": 1.044, "y": 0.946 },
+					{ "time": 0.0833, "x": 1.073, "y": 0.911 },
+					{ "time": 0.2917, "x": 0.986, "y": 1.051 },
+					{ "time": 0.4583 },
+					{ "time": 0.5417, "x": 1.044, "y": 0.946 }
+				]
+			},
+			"bone2": {
+				"scale": [
+					{ "x": 0.992, "y": 1.031 },
+					{ "time": 0.0833 },
+					{ "time": 0.2917, "x": 1.073, "y": 0.911 },
+					{ "time": 0.4583, "x": 0.986, "y": 1.051 },
+					{ "time": 0.5417, "x": 0.992, "y": 1.031 }
+				]
+			},
+			"bone": {
+				"scale": [
+					{ "x": 1.044, "y": 0.958 },
+					{ "time": 0.125, "x": 0.986, "y": 1.051 },
+					{ "time": 0.2917 },
+					{ "time": 0.4583, "x": 1.073, "y": 0.911 },
+					{ "time": 0.5417, "x": 1.044, "y": 0.958 }
+				]
+			},
+			"spin_pad": {
+				"scale": [
+					{
+						"x": 0.93,
+						"y": 0.93,
+						"curve": [ 0.042, 0.93, 0.083, 0.997, 0.042, 0.93, 0.083, 0.997 ]
+					},
+					{
+						"time": 0.125,
+						"x": 0.997,
+						"y": 0.997,
+						"curve": [ 0.181, 0.997, 0.236, 0.93, 0.181, 0.997, 0.236, 0.93 ]
+					},
+					{
+						"time": 0.2917,
+						"x": 0.93,
+						"y": 0.93,
+						"curve": [ 0.333, 0.93, 0.375, 0.997, 0.333, 0.93, 0.375, 0.997 ]
+					},
+					{
+						"time": 0.4167,
+						"x": 0.997,
+						"y": 0.997,
+						"curve": [ 0.458, 0.997, 0.5, 0.93, 0.458, 0.997, 0.5, 0.93 ]
+					},
+					{ "time": 0.5417, "x": 0.93, "y": 0.93 }
+				]
+			}
+		}
+	}
+}
+}

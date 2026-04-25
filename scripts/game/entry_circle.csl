@@ -1,0 +1,45 @@
+ENTRY_CIRCLE_RADIUS :: 1.4;
+
+Entry_Circle :: class : Component {
+    circle_index: int @ao_serialize;
+    spine: Spine_Animator;
+    is_active: bool;
+
+    ao_start :: method() {
+        spine = entity.get_component(Spine_Animator);
+        is_active = false;
+        if spine != null {
+            spine.set_animation("spinarea_off", true, 0);
+        }
+    }
+
+    ao_update :: method(dt: float) {
+        has_player_inside := false;
+        for p: component_iterator(Player) {
+            if length(p.entity.world_position - entity.world_position) <= ENTRY_CIRCLE_RADIUS {
+                has_player_inside = true;
+                break;
+            }
+        }
+
+        if has_player_inside != is_active {
+            is_active = has_player_inside;
+            if spine != null {
+                if is_active {
+                    spine.set_animation("spinarea_on", true, 0);
+                } else {
+                    spine.set_animation("spinarea_off", true, 0);
+                }
+            }
+        }
+    }
+
+    get_player_inside :: method() -> Player {
+        for p: component_iterator(Player) {
+            if length(p.entity.world_position - entity.world_position) <= ENTRY_CIRCLE_RADIUS {
+                return p.(Player);
+            }
+        }
+        return null;
+    }
+}

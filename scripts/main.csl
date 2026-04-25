@@ -1,0 +1,79 @@
+import "core:ao"
+import "game"
+
+PLAYER_MAX_HEALTH :: 100;
+
+g_game_manager: Game_Manager;
+
+ao_before_scene_load :: proc() {
+}
+
+ao_start :: proc() {
+    e := Scene.create_entity();
+    e.set_name("Game_Manager");
+    g_game_manager = e.add_component(Game_Manager);
+}
+
+ao_update :: proc(dt: float) {
+}
+
+ao_late_update :: proc(dt: float) {
+}
+
+Player :: class : Player_Base {
+    max_health: int;
+    current_health: int;
+    last_damage_time: float;
+
+    ao_start :: method() {
+        max_health = PLAYER_MAX_HEALTH;
+        current_health = max_health;
+    }
+
+    ao_update :: method(dt: float) {
+    }
+
+    ao_late_update :: method(dt: float) {
+        if is_local_or_server() {
+            draw_ability_button(this, Sword_Ability, 0);
+            draw_player_hud(this);
+            draw_damage_numbers();
+            draw_dummy_health_bars();
+            draw_game_state_ui(this);
+        }
+    }
+
+    ao_end :: method() {
+    }
+
+    take_damage :: method(amount: int) {
+        if amount <= 0 return;
+        if current_health <= 0 return;
+
+        current_health -= amount;
+        last_damage_time = get_time();
+
+        spawn_damage_number(amount, entity.world_position + v2{0, 0.7});
+
+        sfx := SFX.default_sfx_desc();
+        sfx.entity_to_follow = entity.id;
+        sfx.volume = 0.5;
+        sfx.speed_perturb = 0.1;
+        SFX.play(get_asset(SFX_Asset, "sword_slash_240ef5.wav"), sfx);
+
+        if current_health <= 0 {
+            current_health = max_health;
+        }
+    }
+
+    ao_can_use_ability :: method(ability: Ability_Base) -> bool {
+        return true;
+    }
+
+    ao_can_use_interactable :: method(interactable: Interactable) -> bool {
+        return true;
+    }
+
+    ao_on_state_sync :: method() {
+    }
+}

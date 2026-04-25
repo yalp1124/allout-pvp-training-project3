@@ -1,0 +1,28 @@
+203c8c2869485cf7.png
+	size: 452, 452
+	filter: Linear, Linear
+images/SIMP127/bouquet+petals/petal_daisies
+	bounds: 396, 48, 41, 44
+	offsets: 1, 2, 44, 47
+	rotate: 90
+images/SIMP127/bouquet+petals/petal_tulips
+	bounds: 396, 143, 36, 49
+	offsets: 1, 2, 39, 52
+	rotate: 90
+images/SIMP127/bouquet+petals/petals_roses
+	bounds: 396, 95, 45, 42
+	offsets: 1, 1, 47, 44
+images/SIMP127/bush
+	bounds: 6, 222, 271, 223
+	offsets: 1, 1, 273, 225
+images/SIMP127/flowers/bush_daisies
+	bounds: 172, 20, 218, 159
+	offsets: 1, 1, 220, 161
+images/SIMP127/flowers/bush_roses
+	bounds: 283, 185, 260, 162
+	offsets: 1, 1, 262, 164
+	rotate: 90
+images/SIMP127/flowers/bush_tulips
+	bounds: 6, 13, 203, 160
+	offsets: 1, 1, 205, 162
+	rotate: 90

@@ -1,0 +1,19 @@
+fe986eef57939792.png
+	size: 1980, 1980
+	filter: Linear, Linear
+crewmate_01
+	bounds: 6, 1532, 502, 442
+crewmate_02
+	bounds: 1022, 1529, 473, 445
+crewmate_03
+	bounds: 514, 1532, 502, 442
+crewmate_04
+	bounds: 1501, 1529, 473, 445
+crewmate_05
+	bounds: 6, 1022, 508, 504
+spin_pad_01
+	bounds: 520, 931, 592, 593
+	rotate: 90
+spin_pad_02
+	bounds: 1119, 931, 592, 593
+	rotate: 90

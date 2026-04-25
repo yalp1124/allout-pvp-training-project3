@@ -1,0 +1,62 @@
+Damage_Number :: class : Component {
+    value: int;
+    velocity: v2;
+    spawn_time: float;
+    lifetime: float;
+
+    ao_update :: method(dt: float) {
+        if get_time() - spawn_time >= lifetime {
+            entity.destroy();
+            return;
+        }
+        velocity.y -= 8 * dt;
+        entity.add_local_position(velocity * dt);
+    }
+}
+
+spawn_damage_number :: proc(value: int, position: v2) {
+    e := Scene.create_entity();
+    e.set_name("Damage_Number");
+    e.set_local_position(position);
+
+    dn := e.add_component(Damage_Number);
+    dn.value = value;
+    dn.spawn_time = get_time();
+    dn.lifetime = 1.2;
+
+    rng := rng_seed(e.id);
+    vel_x := rng_range_float(ref rng, -1.5, 1.5);
+    vel_y := rng_range_float(ref rng, 3.0, 4.0);
+    dn.velocity = v2{vel_x, vel_y};
+}
+
+draw_damage_numbers :: proc() {
+    for dn: component_iterator(Damage_Number) {
+        time_alive := get_time() - dn.spawn_time;
+        t := time_alive / dn.lifetime;
+        if t < 0 t = 0;
+        if t > 1 t = 1;
+
+        pos := world_to_screen(dn.entity.world_position);
+        size := lerp(54.0, 32.0, t);
+        rect := Rect{min=pos + v2{-80, -size}, max=pos + v2{80, size}};
+
+        ts := UI.default_text_settings();
+        ts.size = size;
+        ts.halign = .CENTER;
+        ts.valign = .CENTER;
+        alpha := 1.0;
+        if t > 0.7 {
+            alpha = 1.0 - ((t - 0.7) / 0.3);
+        }
+        ts.color = {1.0, 0.25, 0.25, alpha};
+        ts.do_outline = true;
+        ts.outline_thickness = 3;
+        ts.outline_color = {0, 0, 0, alpha};
+        ts.do_drop_shadow = true;
+        ts.drop_shadow_offset = {1.5, -2};
+        ts.drop_shadow_color = {0, 0, 0, alpha * 0.6};
+
+        UI.text(rect, ts, format_string("-%", {dn.value}));
+    }
+}

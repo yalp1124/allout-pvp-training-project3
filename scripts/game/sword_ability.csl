@@ -1,0 +1,68 @@
+SWORD_DAMAGE :: 10;
+SWORD_RANGE :: 2.0;
+SWORD_HIT_DELAY :: 0.18;
+SWORD_DURATION :: 0.45;
+SWORD_COOLDOWN :: 0.55;
+
+Sword_Ability :: class : Ability_Base {
+    on_init :: method() {
+        name = "Sword";
+        icon = get_asset(Texture_Asset, "attack_icon_6f4383.png");
+    }
+
+    on_update :: method(params: ref Ability_Update_Params) {
+        if params.clicked && params.can_use && current_cooldown <= 0 {
+            effect := new(Sword_Swing_Effect);
+            player.entity.set_active_effect(effect);
+            current_cooldown = SWORD_COOLDOWN;
+        }
+    }
+}
+
+Sword_Swing_Effect :: class : Effect_Base {
+    has_hit: bool;
+    already_hit: [..]Player;
+    already_hit_dummies: [..]Dummy;
+
+    effect_start :: method() {
+        if player != null && player.animator != null && player.animator.state_machine != null {
+            player.animator.state_machine.set_trigger("attack");
+        }
+
+        sfx := SFX.default_sfx_desc();
+        sfx.entity_to_follow = entity.id;
+        sfx.volume = 0.6;
+        sfx.speed_perturb = 0.15;
+        SFX.play(get_asset(SFX_Asset, "swing_sword_eaa00e.wav"), sfx);
+
+        set_duration(SWORD_DURATION);
+    }
+
+    effect_update :: method(dt: float) {
+        if has_hit return;
+        if get_elapsed_time() < SWORD_HIT_DELAY return;
+
+        has_hit = true;
+
+        my_pos := player.entity.world_position;
+        my_player := player.(Player);
+
+        for other: component_iterator(Player) {
+            if other == my_player continue;
+            if length(other.entity.world_position - my_pos) > SWORD_RANGE continue;
+            if already_hit.contains(other) continue;
+            already_hit.append(other);
+            other.take_damage(SWORD_DAMAGE);
+        }
+
+        nearby_dummies: [..]Dummy;
+        Scene.get_all_components_in_range(my_pos, SWORD_RANGE, ref nearby_dummies);
+        for d: nearby_dummies {
+            if d == null continue;
+            if !d.is_alive continue;
+            if already_hit_dummies.contains(d) continue;
+            already_hit_dummies.append(d);
+            d.take_damage(SWORD_DAMAGE);
+        }
+    }
+}

@@ -1,0 +1,163 @@
+COUNTDOWN_SECONDS :: 10.0;
+
+Game_State :: enum {
+    WAITING;
+    COUNTDOWN;
+    FIGHTING;
+}
+
+Game_Manager :: class : Component {
+    state: Game_State;
+    countdown_remaining: float;
+    fight_dummy: Dummy;
+    fighter_count: int;
+    has_dummy_match: bool;
+
+    ao_start :: method() {
+        state = .WAITING;
+        countdown_remaining = 0;
+        fighter_count = 0;
+        has_dummy_match = false;
+    }
+
+    ao_update :: method(dt: float) {
+        any_circle_has_player := false;
+        for c: component_iterator(Entry_Circle) {
+            if c.is_active {
+                any_circle_has_player = true;
+                break;
+            }
+        }
+
+        if state == .WAITING {
+            if any_circle_has_player {
+                state = .COUNTDOWN;
+                countdown_remaining = COUNTDOWN_SECONDS;
+            }
+            return;
+        }
+
+        if state == .COUNTDOWN {
+            countdown_remaining -= dt;
+
+            if !any_circle_has_player {
+                state = .WAITING;
+                countdown_remaining = 0;
+                return;
+            }
+
+            if countdown_remaining <= 0 {
+                start_match();
+            }
+            return;
+        }
+
+        if state == .FIGHTING {
+            if has_dummy_match {
+                if fight_dummy == null || !#alive(fight_dummy) {
+                    end_match();
+                    return;
+                }
+                if !fight_dummy.is_alive {
+                    end_match();
+                    return;
+                }
+            } else {
+                alive_count := 0;
+                for p: component_iterator(Player) {
+                    if p.current_health > 0 alive_count += 1;
+                }
+                if alive_count <= 1 {
+                    end_match();
+                    return;
+                }
+            }
+        }
+    }
+
+    start_match :: method() {
+        fighters_in_circles := 0;
+        for c: component_iterator(Entry_Circle) {
+            if c.is_active fighters_in_circles += 1;
+        }
+
+        fighter_count = fighters_in_circles;
+        state = .FIGHTING;
+
+        if fighters_in_circles <= 1 {
+            has_dummy_match = true;
+            fight_dummy = spawn_dummy(v2{0, 0});
+        } else {
+            has_dummy_match = false;
+        }
+
+        for p: component_iterator(Player) {
+            mp := p.(Player);
+            mp.current_health = mp.max_health;
+        }
+    }
+
+    end_match :: method() {
+        state = .WAITING;
+        countdown_remaining = 0;
+        has_dummy_match = false;
+        if fight_dummy != null && #alive(fight_dummy) {
+            fight_dummy.entity.destroy();
+        }
+        fight_dummy = null;
+        for p: component_iterator(Player) {
+            mp := p.(Player);
+            mp.current_health = mp.max_health;
+        }
+    }
+}
+
+draw_game_state_ui :: proc(player: Player) {
+    gm := g_game_manager;
+    if gm == null return;
+
+    if gm.state == .COUNTDOWN {
+        rect := UI.get_screen_rect().top_center_rect().offset(0, -120);
+        ts := UI.default_text_settings();
+        ts.size = 56;
+        ts.halign = .CENTER;
+        ts.valign = .CENTER;
+        ts.color = {1, 0.95, 0.4, 1};
+        ts.do_outline = true;
+        ts.outline_thickness = 3;
+        ts.outline_color = {0, 0, 0, 1};
+        ts.do_drop_shadow = true;
+        ts.drop_shadow_offset = {2, -3};
+        ts.drop_shadow_color = {0, 0, 0, 0.7};
+
+        secs := gm.countdown_remaining.(int) + 1;
+        if secs < 1 secs = 1;
+        UI.text(rect, ts, format_string("Match starts in %", {secs}));
+    } else if gm.state == .FIGHTING {
+        rect := UI.get_screen_rect().top_center_rect().offset(0, -120);
+        ts := UI.default_text_settings();
+        ts.size = 44;
+        ts.halign = .CENTER;
+        ts.valign = .CENTER;
+        ts.color = {1, 0.5, 0.5, 1};
+        ts.do_outline = true;
+        ts.outline_thickness = 3;
+        ts.outline_color = {0, 0, 0, 1};
+        if gm.has_dummy_match {
+            UI.text(rect, ts, "Defeat the dummy!");
+        } else {
+            UI.text(rect, ts, "FIGHT!");
+        }
+    } else {
+        rect := UI.get_screen_rect().top_center_rect().offset(0, -120);
+        ts := UI.default_text_settings();
+        ts.size = 36;
+        ts.halign = .CENTER;
+        ts.valign = .CENTER;
+        ts.color = {0.9, 0.9, 1, 0.9};
+        ts.do_outline = true;
+        ts.outline_thickness = 2;
+        ts.outline_color = {0, 0, 0, 1};
+        UI.text(rect, ts, "Step into a glowing circle to start a match");
+    }
+}

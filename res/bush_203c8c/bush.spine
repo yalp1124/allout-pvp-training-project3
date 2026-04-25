@@ -1,0 +1,485 @@
+{
+"skeleton": { "hash": "VqMa8Vheh58", "spine": "4.0.64", "x": -133.51, "y": -99.5, "width": 274.67, "height": 227.03 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses", "parent": "root", "rotation": -42.41, "x": -15.48, "y": 80.87 },
+	{ "name": "images/SIMP127/bush", "parent": "root", "x": 3.83, "y": -67.11 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses2", "parent": "root", "rotation": -62.64, "x": 63.95, "y": 64.41 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses3", "parent": "root", "rotation": 37.99, "x": -55.19, "y": 45.12 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses4", "parent": "root", "rotation": -42.11, "x": 86.08, "y": 15.05 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses5", "parent": "root", "rotation": -30.59, "x": 3.25, "y": 24.13 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses6", "parent": "root", "rotation": 65.28, "x": -64.27, "y": -2.53 },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses7", "parent": "root", "rotation": 53.91, "x": 38.42, "y": -18.99 }
+],
+"slots": [
+	{ "name": "images/SIMP127/bush", "bone": "images/SIMP127/bush", "attachment": "bush" },
+	{ "name": "images/SIMP127/flowers/bush_daisies", "bone": "images/SIMP127/bush", "attachment": "images/SIMP127/flowers/bush_daisies2" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses", "bone": "images/SIMP127/bouquet+petals/petals_roses" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses2", "bone": "images/SIMP127/bouquet+petals/petals_roses2" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses3", "bone": "images/SIMP127/bouquet+petals/petals_roses3" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses4", "bone": "images/SIMP127/bouquet+petals/petals_roses4" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses5", "bone": "images/SIMP127/bouquet+petals/petals_roses5" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses6", "bone": "images/SIMP127/bouquet+petals/petals_roses6" },
+	{ "name": "images/SIMP127/bouquet+petals/petals_roses7", "bone": "images/SIMP127/bouquet+petals/petals_roses7" }
+],
+"skins": [
+	{
+		"name": "daisies",
+		"attachments": {
+			"images/SIMP127/bouquet+petals/petals_roses": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses2": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses3": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses4": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses5": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses6": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses7": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_daisies", "x": 3.89, "y": 0.56, "width": 44, "height": 47 }
+			},
+			"images/SIMP127/bush": {
+				"bush": { "name": "images/SIMP127/bush", "y": 81.13, "rotation": 0.03, "width": 273, "height": 225 }
+			},
+			"images/SIMP127/flowers/bush_daisies": {
+				"images/SIMP127/flowers/bush_daisies2": { "name": "images/SIMP127/flowers/bush_daisies", "x": -3.15, "y": 92.92, "width": 220, "height": 161 }
+			}
+		}
+	},
+	{
+		"name": "no_flower",
+		"attachments": {
+			"images/SIMP127/bush": {
+				"bush": { "name": "images/SIMP127/bush", "y": 81.13, "rotation": 0.03, "width": 273, "height": 225 }
+			}
+		}
+	},
+	{
+		"name": "roses",
+		"attachments": {
+			"images/SIMP127/bouquet+petals/petals_roses": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses2": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses3": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses4": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses5": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses6": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses7": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petals_roses", "x": 2.15, "y": 2.17, "width": 47, "height": 44 }
+			},
+			"images/SIMP127/bush": {
+				"bush": { "name": "images/SIMP127/bush2", "path": "images/SIMP127/bush", "y": 81.13, "rotation": 0.03, "width": 273, "height": 225 }
+			},
+			"images/SIMP127/flowers/bush_daisies": {
+				"images/SIMP127/flowers/bush_daisies2": { "name": "images/SIMP127/flowers/bush_roses", "x": 5, "y": 94.93, "width": 262, "height": 164 }
+			}
+		}
+	},
+	{
+		"name": "tulips",
+		"attachments": {
+			"images/SIMP127/bouquet+petals/petals_roses": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses2": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses3": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses4": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses5": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses6": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bouquet+petals/petals_roses7": {
+				"images/SIMP127/bouquet+petals/petals_roses2": { "name": "images/SIMP127/bouquet+petals/petal_tulips", "width": 39, "height": 52 }
+			},
+			"images/SIMP127/bush": {
+				"bush": { "name": "images/SIMP127/bush3", "path": "images/SIMP127/bush", "y": 81.13, "rotation": 0.43, "width": 273, "height": 225 }
+			},
+			"images/SIMP127/flowers/bush_daisies": {
+				"images/SIMP127/flowers/bush_daisies2": { "name": "images/SIMP127/flowers/bush_tulips", "x": -1.02, "y": 97.48, "width": 205, "height": 162 }
+			}
+		}
+	}
+],
+"animations": {
+	"idle": {},
+	"interact": {
+		"slots": {
+			"images/SIMP127/bouquet+petals/petals_roses": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses2": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses3": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses4": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses5": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses6": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses7": {
+				"rgba": [
+					{ "time": 0.8333, "color": "ffffffff" },
+					{ "time": 1.0833, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.375, "name": "images/SIMP127/bouquet+petals/petals_roses2" }
+				]
+			},
+			"images/SIMP127/flowers/bush_daisies": {
+				"attachment": [
+					{ "time": 0.375, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 159.39 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -66.91 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.417, 74.19, 0.542, 168.06 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 168.06,
+						"curve": [ 0.913, 168.06, 0.953, -30.16 ]
+					},
+					{ "time": 1.0833, "value": -202.3 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bush": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses2": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -67.45 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 164.95 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 184.4 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 184.4,
+						"curve": [ 0.913, 184.4, 0.953, 45.3 ]
+					},
+					{ "time": 1.0833, "value": -126.84 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses3": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 107.63 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -115.93 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 188.68 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 188.68,
+						"curve": [ 0.913, 188.68, 0.953, -103.46 ]
+					},
+					{ "time": 1.0833, "value": -275.6 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses4": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -124.72 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 70.8 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 200.74 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 200.74,
+						"curve": [ 0.913, 200.74, 0.953, 69.7 ]
+					},
+					{ "time": 1.0833, "value": -102.44 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses5": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -110.99 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 18.67 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 197.24 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 197.24,
+						"curve": [ 0.913, 197.24, 0.953, -24.24 ]
+					},
+					{ "time": 1.0833, "value": -196.38 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses6": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 119.21 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -183.62 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 220.97 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 220.97,
+						"curve": [ 0.913, 220.97, 0.953, 117.06 ]
+					},
+					{ "time": 1.0833, "value": -55.08 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			},
+			"images/SIMP127/bouquet+petals/petals_roses7": {
+				"rotate": [
+					{},
+					{ "time": 0.0833, "value": -0.94 },
+					{ "time": 0.1667, "value": 0.92 },
+					{ "time": 0.25, "value": -1.39 },
+					{ "time": 0.3333, "curve": "stepped" },
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": -143.03 }
+				],
+				"translatex": [
+					{ "time": 0.375 },
+					{ "time": 1.0833, "value": 47.46 }
+				],
+				"translatey": [
+					{
+						"time": 0.375,
+						"curve": [ 0.415, 112.4, 0.542, 220.58 ]
+					},
+					{
+						"time": 0.5833,
+						"value": 220.58,
+						"curve": [ 0.913, 220.58, 0.953, -32.76 ]
+					},
+					{ "time": 1.0833, "value": -204.9 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.3333, "x": 1.062, "y": 0.926 },
+					{ "time": 0.375, "x": 1.017, "y": 0.984 },
+					{ "time": 0.4167, "x": 0.972, "y": 1.042 },
+					{ "time": 0.5, "x": 1.006, "y": 0.96 },
+					{ "time": 0.5833 }
+				]
+			}
+		}
+	}
+}
+}

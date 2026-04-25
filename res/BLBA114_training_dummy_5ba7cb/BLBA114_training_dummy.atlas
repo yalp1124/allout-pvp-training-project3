@@ -1,0 +1,50 @@
+5ba7cbc9f5adcd26.png
+	size: 1024, 1024
+	filter: Linear, Linear
+Base
+	bounds: 123, 286, 104, 108
+	offsets: 1, 1, 106, 110
+Bodydown
+	bounds: 205, 849, 155, 145
+	offsets: 1, 1, 157, 147
+	rotate: 90
+Bodyup
+	bounds: 6, 572, 143, 181
+	offsets: 1, 1, 145, 182
+SwordDown
+	bounds: 155, 595, 158, 110
+	offsets: 1, 1, 160, 112
+	rotate: 90
+SwordUp
+	bounds: 6, 247, 111, 147
+	offsets: 1, 1, 113, 149
+dummy slices/dummy slice 1
+	bounds: 6, 99, 142, 71
+	offsets: 1, 1, 144, 73
+	rotate: 90
+dummy slices/dummy slice 2
+	bounds: 144, 11, 111, 64
+	offsets: 1, 1, 113, 66
+	rotate: 90
+dummy slices/dummy slice 3
+	bounds: 205, 759, 119, 84
+	offsets: 2, 1, 122, 86
+dummy slices/dummy slice 4
+	bounds: 83, 128, 113, 85
+	offsets: 1, 1, 115, 87
+	rotate: 90
+featherdown
+	bounds: 160, 514, 75, 75
+	offsets: 1, 1, 77, 77
+featherup
+	bounds: 174, 195, 49, 85
+	offsets: 1, 1, 51, 87
+sheilddown
+	bounds: 6, 6, 132, 87
+	offsets: 1, 1, 134, 89
+sheildup
+	bounds: 6, 400, 148, 166
+	offsets: 1, 3, 150, 170
+slash_a_2
+	bounds: 6, 759, 193, 245
+	offsets: 1, 1, 195, 248

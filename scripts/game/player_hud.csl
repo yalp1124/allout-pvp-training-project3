@@ -1,0 +1,29 @@
+draw_player_hud :: proc(player: Player) {
+    UIK.begin(UIK.window(UIK.rect_topbar()));
+
+    bar := UIK.layout_row();
+    bar.width = UIK.flex(1);
+    bar.height = UIK.flex(1);
+    bar.padding = v4{8, 16, 8, 16};
+    bar.gap = 16;
+    bar.cross_align = .CENTER;
+    UIK.panel_begin(bar);
+
+    hp_pct := player.current_health.(float) / player.max_health.(float);
+    if hp_pct < 0 hp_pct = 0;
+    if hp_pct > 1 hp_pct = 1;
+
+    color := v4{0.2, 0.9, 0.3, 1};
+    if hp_pct < 0.5 color = {0.95, 0.75, 0.2, 1};
+    if hp_pct < 0.25 color = {0.95, 0.25, 0.25, 1};
+
+    UIK.progress_bar(UIK.panel_progress_bar(.PROGRESS_BAR_STYLE_1, hp_pct, color, UIK.pixels(260), UIK.pixels(28)));
+
+    label := format_string("% / %", {player.current_health, player.max_health});
+    UIK.text(label, UIK.text_body());
+
+    UIK.spacer(UIK.flex(1), UIK.pixels(1));
+
+    UIK.panel_end();
+    UIK.end();
+}
